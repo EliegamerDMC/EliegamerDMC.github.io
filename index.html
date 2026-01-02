@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Me perdonás? 💚</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background-image: url("https://wallpapercave.com/wp/wp4923991.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        color: white;
+        width: 360px;
+        transition: 0.3s;
+        box-shadow: 0 0 25px black;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    button {
+        background: orange;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1.1em;
+        border-radius: 15px;
+        cursor: pointer;
+        margin: 8px;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .music-btn {
+        background: #ffb347;
+        font-size: 1em;
+        margin-bottom: 15px;
+    }
+
+    .carta {
+        display: none;
+        font-size: 1.05em;
+        line-height: 1.5;
+        color: #00ff99;
+    }
+
+    iframe {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 PLAYER DE YOUTUBE -->
+<!-- CAMBIÁ SOLO EL ID DEL VIDEO -->
+<iframe
+    id="player"
+    src="https://www.youtube.com/embed/EsmE9xoe6es?enablejsapi=1&loop=1&playlist=EsmE9xoe6es"
+    allow="autoplay">
+</iframe>
+
+<div class="card" id="card">
+    <h1>¿Me perdonás? 🥺💚</h1>
+
+    <!-- 🎵 BOTÓN REPRODUCIR -->
+    <button class="music-btn" id="playMusic">▶ Reproducir canción</button>
+
+    <br>
+
+    <button id="yes">Sí 💚</button>
+    <button id="no">No 😡</button>
+
+    <div class="carta" id="carta">
+        <p>
+          gracias encerio mi amor :(<br><br>
+            No te voy a decepcionar más :(  
+            eres mi vida y tu eres todo para mí y en serio  
+            sin tu no se que haría  
+            El sentido de mi vida se va solo de pensarlo  
+            No quiero ni imaginar que haría sin ti… sin mi bb  
+            tantos momentos bonitos me daría mucha nostalgia  
+            Ya no podría con mi estúpida vida  
+            porque tu eras mi vida y si te vas tu ya no me sir
+          ve mi vida:(  
+            <br><br>
+            Te amo mucho y siempre lo hare hasta el infinito 💚
+        </p>
+    </div>
+</div>
+
+<script>
+    let player;
+    const card = document.getElementById("card");
+    const carta = document.getElementById("carta");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const playBtn = document.getElementById("playMusic");
+
+    // API de YouTube
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player');
+    }
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    playBtn.addEventListener("click", () => {
+        if (player) {
+            player.playVideo();
+            playBtn.textContent = "🎶 Reproduciendo...";
+        }
+    });
+
+    noBtn.addEventListener("click", () => {
+        const x = Math.random() * 400 - 200;
+        const y = Math.random() * 300 - 150;
+        card.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random()*10 - 5}deg)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        card.innerHTML = "<h1>💌</h1>";
+        carta.style.display = "block";
+        card.appendChild(carta);
+    });
+</script>
+
+</body>
+</html>
